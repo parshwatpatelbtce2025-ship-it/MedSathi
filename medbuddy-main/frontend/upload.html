@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medसाथी — Upload Prescription</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="upload-page">
+    <script src="js/auth.js"></script>
+    <div class="photo-bg photo-bg-corridor"></div>
+
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">
+            <div class="nav-logo-mark duck-mark">
+                <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body -->
+  <ellipse cx="50" cy="62" rx="28" ry="22" fill="#f5c518"/>
+  <!-- Head -->
+  <circle cx="72" cy="38" r="16" fill="#f5c518"/>
+  <!-- Beak -->
+  <ellipse cx="87" cy="38" rx="9" ry="5" fill="#e67e22"/>
+  <!-- Eye -->
+  <circle cx="76" cy="33" r="3" fill="#2c1a0e"/>
+  <circle cx="77" cy="32" r="1" fill="white"/>
+  <!-- Wing -->
+  <ellipse cx="42" cy="60" rx="14" ry="9" fill="#e6b800" transform="rotate(-15 42 60)"/>
+  <!-- Tail -->
+  <ellipse cx="24" cy="55" rx="8" ry="5" fill="#e6b800" transform="rotate(20 24 55)"/>
+</svg>
+            </div>
+            <div class="nav-logo-text">
+                <span class="nav-logo-name">Medसाथी</span>
+                <span class="nav-logo-tagline">Samjhe Aapki Prescription Har Baar</span>
+            </div>
+        </a>
+        <div class="nav-right">
+            <button class="logout-btn" onclick="medbuddyLogout()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="upload-main">
+        <div class="upload-card" id="uploadCard">
+            <h2 class="upload-card-title">Analyze Your Prescription</h2>
+            <p class="upload-card-sub">Upload your prescription or discharge summary — typed or handwritten, PDF or photo.</p>
+
+            <div class="error-box" id="errorBox">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="errorText">Please upload a file or paste prescription text.</span>
+            </div>
+
+            <form id="uploadForm">
+                <div class="input-section-label">Upload a file</div>
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="drop-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <p class="drop-title">Drop your file here</p>
+                    <p class="drop-sub">or click to browse</p>
+                    <p class="drop-types">PDF · JPG · PNG · Max 10MB</p>
+                </div>
+                <div class="file-selected" id="fileInfo"></div>
+
+                <div class="input-divider"><span>or paste text directly</span></div>
+
+                <div class="input-section-label">Type or paste prescription text</div>
+                <textarea
+                    id="textInput"
+                    class="text-paste-input"
+                    rows="5"
+                    placeholder="Paste your prescription or discharge summary here...&#10;&#10;Example:&#10;Patient: Rahul Sharma, Age 34&#10;Diagnosis: Acute Pharyngitis&#10;Rx: Tab. Amoxicillin 500mg - 1 tab TDS x 7 days"
+                ></textarea>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="ageInput">Patient Age <span style="font-weight:400;opacity:0.6">(optional)</span></label>
+                        <input type="number" id="ageInput" class="form-control" placeholder="e.g. 45" min="1" max="120">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label>Output Language</label>
+                        <div class="lang-toggle">
+                            <button type="button" class="lang-btn active" data-lang="english">English</button>
+                            <button type="button" class="lang-btn" data-lang="hindi">Hindi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-analyze" style="margin-top:1.25rem" id="analyzeBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    Analyze Document
+                </button>
+            </form>
+
+            <div class="spinner-container" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p class="loading-main" id="loadingMsg">Reading your document...</p>
+                <p class="loading-sub">Powered by Gemini AI</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span>Medसाथी · IAR Udaan Hackathon 2026</span>
+        <span class="footer-team">Made by Yellow Ducks</span>
+    </footer>
+
+    <script src="js/upload.js"></script>
+</body>
+</html>
